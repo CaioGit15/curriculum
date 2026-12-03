@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Currículo – Caio Cordeiro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  /* ---------- Tema ---------- */
+  :root {
+    color-scheme: light;
+    --bg: #f2f4f9;
+    --surface: #ffffff;
+    --ink: #111827;
+    --muted: #586174;
+    --line: #e0e5ee;
+    --accent: #2f4bd8;
+    --accent-soft: #e8ecff;
+    --accent-ink: #ffffff;
+    --head: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+    --body: "Source Sans 3", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --bg: #0e1220; --surface: #161b2e; --ink: #eef1f8; --muted: #a1abc2;
+      --line: #2a3150; --accent: #8fa3ff; --accent-soft: #222a4d; --accent-ink: #0e1220;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #0e1220; --surface: #161b2e; --ink: #eef1f8; --muted: #a1abc2;
+    --line: #2a3150; --accent: #8fa3ff; --accent-soft: #222a4d; --accent-ink: #0e1220;
+  }
+
+  /* ---------- Base ---------- */
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 1.05rem;
+    line-height: 1.6;
+  }
+  #app { max-width: 980px; margin: 0 auto; padding: 32px 20px 56px; }
+  h1, h2, h3 { font-family: var(--head); margin: 0; line-height: 1.15; }
+  p { margin: 0 0 10px; }
+  ul { margin: 0; padding-left: 20px; }
+  li { margin-bottom: 5px; }
+  a { color: var(--accent); }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+  /* ---------- Cabeçalho ---------- */
+  .hero {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 36px 36px 30px;
+    border-top: 6px solid var(--accent);
+  }
+  .hero-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; flex-wrap: wrap; }
+  .hero h1 { font-size: clamp(2rem, 5.5vw, 3.3rem); letter-spacing: -0.02em; }
+  .role { margin: 8px 0 0; font-size: 1.2rem; font-weight: 600; color: var(--accent); }
+  .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+  button {
+    font: inherit; font-size: .95rem; font-weight: 600;
+    padding: 9px 16px; border-radius: 999px; cursor: pointer;
+    border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+    transition: background .15s, border-color .15s;
+  }
+  button:hover { border-color: var(--accent); background: var(--accent-soft); }
+  button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  button.primary:hover { filter: brightness(1.08); background: var(--accent); }
+  .contact { list-style: none; padding: 0; margin: 24px 0 0; display: flex; flex-wrap: wrap; gap: 10px; }
+  .contact li { margin: 0; padding: 6px 14px; border-radius: 999px; background: var(--accent-soft); font-size: .98rem; word-break: break-word; }
+  .contact a { text-decoration: none; font-weight: 600; }
+  .contact a:hover { text-decoration: underline; }
+
+  /* ---------- Conteúdo ---------- */
+  .layout { display: grid; grid-template-columns: 1fr 300px; gap: 20px; margin-top: 20px; align-items: start; }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 26px 28px;
+    margin-bottom: 20px;
+  }
+  .card:last-child { margin-bottom: 0; }
+  .card h2 { font-size: 1.25rem; margin-bottom: 14px; }
+  .item + .item { margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--line); }
+  .item h3 { font-size: 1.08rem; }
+  .meta { color: var(--muted); font-size: .98rem; margin-bottom: 8px; }
+  .featured { border-left: 4px solid var(--accent); padding-left: 18px; }
+
+  .skill-group + .skill-group { margin-top: 16px; }
+  .skill-group h3 { font-size: .98rem; margin-bottom: 8px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { padding: 4px 12px; border-radius: 999px; border: 1px solid var(--line); font-size: .95rem; background: var(--bg); }
+  .lang strong { display: block; }
+
+  @media (max-width: 800px) {
+    .layout { grid-template-columns: 1fr; }
+    .hero { padding: 28px 22px 24px; }
+    .card { padding: 22px; }
+  }
+
+  /* ---------- Impressão (A4, sempre em tema claro) ---------- */
+  @media print {
+    :root, :root:not([data-theme="light"]), :root[data-theme="dark"] {
+      color-scheme: light;
+      --bg: #fff; --surface: #fff; --ink: #111827; --muted: #4a5365;
+      --line: #d5dae4; --accent: #2f4bd8; --accent-soft: #e8ecff; --accent-ink: #fff;
+    }
+    @page { size: A4; margin: 12mm; }
+    body { font-size: 10.5pt; }
+    #app { padding: 0; max-width: none; }
+    .actions { display: none; }
+    .card, .hero { break-inside: avoid; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<noscript><p style="padding:24px">Ative o JavaScript para visualizar este currículo.</p></noscript>
+
+<script>
+  /* =====================================================
+     EDITE AQUI: todo o conteúdo do currículo fica neste objeto,
+     em português (pt) e em inglês (en).
+     ===================================================== */
+  const conteudo = {
+    pt: {
+      r: {
+        titulo: "Currículo – Desenvolvedor Júnior",
+        objetivo: "Objetivo", resumo: "Resumo", formacao: "Formação", projetos: "Projetos",
+        habilidades: "Habilidades técnicas", idiomas: "Idiomas",
+        escuro: "Modo escuro", claro: "Modo claro", pdf: "Salvar em PDF",
+        trocar: "English", trocarAria: "Traduzir o currículo para o inglês"
+      },
+      d: {
+        nome: "Caio Barreto Fontelles Cordeiro",
+        cargo: "Desenvolvedor júnior",
+        contato: [
+          { texto: "Recife, PE" },
+          { texto: "caiobfc03@gmail.com" },
+          { texto: "+55(81)98250-8328" },
+          { texto: "Link do GitHub", link: "https://github.com/ftell-dev" },     // troque o texto e o link
+          { texto: "Link do LinkedIn", link: "https://www.linkedin.com/in/caio-cordeiro-272a083a4?utm_source=share_via&utm_content=profile&utm_medium=member_android" }    // troque o texto e o link
+        ],
+        objetivo: "Atuar na área de TI como desenvolvedor júnior, com interesse também em testes e suporte a sistemas.",
+        resumo: "Profissional em início de carreira, com experiência prática em desenvolvimento web e de software por meio de projetos pessoais, acadêmicos e de startup. Facilidade com sistemas, uso frequente de GitHub e inglês avançado para leitura e compreensão auditiva.",
+        formacao: [
+          { curso: "Desenvolvimento de Sistemas", instituicao: "Mediotec Senac", periodo: "Conclusão: dezembro de 2026" }
+        ],
+        projetos: [
+          {
+            titulo: "Glico", tipo: "Projeto de startup", destaque: true,
+            pontos: [
+              "Responsável pelo desenvolvimento dos sites e do software do dispositivo.",
+              "Tecnologias: React (web) e Python.",
+              "Apresentado no Rec’n Play, com elogios dos colaboradores do evento."
+            ]
+          },
+          {
+            titulo: "Projetos pessoais", tipo: "",
+            pontos: ["Projetos publicados no GitHub: [adicione nome, breve descrição e link de cada um]."]
+          },
+          {
+            titulo: "Projetos acadêmicos", tipo: "",
+            pontos: ["Trabalhos desenvolvidos durante o curso: [adicione os principais, com tecnologias usadas]."]
+          }
+        ],
+        habilidades: [
+          { grupo: "Linguagens", itens: ["HTML", "CSS", "JavaScript", "Java", "Python"] },
+          { grupo: "Noções", itens: ["TypeScript", "SQL"] },
+          { grupo: "Frameworks e bibliotecas", itens: ["React"] },
+          { grupo: "Ferramentas", itens: ["Git", "GitHub", "VS Code"] }
+        ],
+        idiomas: [
+          { nome: "Inglês", nivel: "Avançado (leitura e compreensão auditiva); conversação em desenvolvimento" }
+        ]
+      }
+    },
+    en: {
+      r: {
+        titulo: "Résumé – Junior Developer",
+        objetivo: "Objective", resumo: "Summary", formacao: "Education", projetos: "Projects",
+        habilidades: "Technical skills", idiomas: "Languages",
+        escuro: "Dark mode", claro: "Light mode", pdf: "Save as PDF",
+        trocar: "Português", trocarAria: "Traduzir o currículo para o português"
+      },
+      d: {
+        nome: "Caio Barreto Fontelles Cordeiro",
+        cargo: "Junior developer",
+        contato: [
+          { texto: "Recife, Pernambuco" },
+          { texto: "caiobfc03@gmail.com" },
+          { texto: "+55(81)98250-8328" },
+          { texto: "GitHub link", link: "https://github.com/ftell-dev" },
+          { texto: "LinkedIn link", link: "https://www.linkedin.com/in/caio-cordeiro-272a083a4?utm_source=share_via&utm_content=profile&utm_medium=member_android" }
+        ],
+        objetivo: "To work in IT as a junior developer, with additional interest in software testing and systems support.",
+        resumo: "Early-career professional with hands-on experience in web and software development through personal, academic and startup projects. Comfortable working with systems, frequent GitHub user, and advanced English for reading and listening comprehension.",
+        formacao: [
+          { curso: "Systems Development", instituicao: "Mediotec Senac", periodo: "Completion: December 2026" }
+        ],
+        projetos: [
+          {
+            titulo: "Glico", tipo: "Startup project", destaque: true,
+            pontos: [
+              "Responsible for developing the websites and the device software.",
+              "Technologies: React (web) and Python.",
+              "Presented at Rec’n Play, receiving praise from the event staff."
+            ]
+          },
+          {
+            titulo: "Personal projects", tipo: "",
+            pontos: ["Projects published on GitHub: [add name, short description and link for each]."]
+          },
+          {
+            titulo: "Academic projects", tipo: "",
+            pontos: ["Work developed during the course: [add the main ones, with technologies used]."]
+          }
+        ],
+        habilidades: [
+          { grupo: "Programming languages", itens: ["HTML", "CSS", "JavaScript", "Java", "Python"] },
+          { grupo: "Basic knowledge", itens: ["TypeScript", "SQL"] },
+          { grupo: "Frameworks and libraries", itens: ["React"] },
+          { grupo: "Tools", itens: ["Git", "GitHub", "VS Code"] }
+        ],
+        idiomas: [
+          { nome: "English", nivel: "Advanced (reading and listening comprehension); speaking skills in development" }
+        ]
+      }
+    }
+  };
+
+  /* ---------- Criação dos elementos ---------- */
+  function el(tag, props, ...filhos) {
+    const n = document.createElement(tag);
+    for (const [k, v] of Object.entries(props || {})) {
+      if (k === "class") n.className = v;
+      else if (k === "text") n.textContent = v;
+      else n.setAttribute(k, v);
+    }
+    filhos.flat(Infinity).forEach(f => n.append(f));
+    return n;
+  }
+  const card = (titulo, ...conteudo) => el("section", { class: "card" }, el("h2", { text: titulo }), conteudo);
+
+  /* ---------- Tema e idioma ---------- */
+  const raiz = document.documentElement;
+  let lang = "pt";
+  try { const s = localStorage.getItem("lang"); if (s === "pt" || s === "en") lang = s; } catch (e) {}
+
+  function temaInicial() {
+    try { const s = localStorage.getItem("tema"); if (s) return s; } catch (e) {}
+    return matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+  function rotuloTema(botao) {
+    const r = conteudo[lang].r;
+    botao.textContent = raiz.getAttribute("data-theme") === "dark" ? r.claro : r.escuro;
+  }
+  function aplicarTema(t, botao) {
+    raiz.setAttribute("data-theme", t);
+    if (botao) rotuloTema(botao);
+    try { localStorage.setItem("tema", t); } catch (e) {}
+  }
+
+  /* ---------- Montagem da página ---------- */
+  function montar() {
+    const { r, d } = conteudo[lang];
+    raiz.setAttribute("lang", lang === "pt" ? "pt-BR" : "en");
+    document.title = r.titulo;
+
+    const btnLang = el("button", { type: "button", id: "btn-lang", lang: lang === "pt" ? "en" : "pt", "aria-label": r.trocarAria, text: r.trocar });
+    const btnTema = el("button", { type: "button" });
+    const btnPdf = el("button", { type: "button", class: "primary", text: r.pdf });
+    btnLang.addEventListener("click", () => {
+      lang = lang === "pt" ? "en" : "pt";
+      try { localStorage.setItem("lang", lang); } catch (e) {}
+      montar();
+      document.getElementById("btn-lang").focus();
+    });
+    btnTema.addEventListener("click", () =>
+      aplicarTema(raiz.getAttribute("data-theme") === "dark" ? "light" : "dark", btnTema));
+    btnPdf.addEventListener("click", () => window.print());
+    rotuloTema(btnTema);
+
+    const contato = el("ul", { class: "contact" }, d.contato.map(c =>
+      el("li", {}, c.link ? el("a", { href: c.link, target: "_blank", rel: "noopener", text: c.texto }) : c.texto)));
+
+    const hero = el("header", { class: "hero" },
+      el("div", { class: "hero-top" },
+        el("div", {}, el("h1", { text: d.nome }), el("p", { class: "role", text: d.cargo })),
+        el("div", { class: "actions" }, btnLang, btnTema, btnPdf)),
+      contato);
+
+    const objetivo = card(r.objetivo, el("p", { text: d.objetivo }));
+    const resumo = card(r.resumo, el("p", { text: d.resumo }));
+
+    const formacao = card(r.formacao, d.formacao.map(f =>
+      el("div", { class: "item" },
+        el("h3", { text: f.curso }),
+        el("div", { class: "meta", text: `${f.instituicao} – ${f.periodo}` }))));
+
+    const projetos = card(r.projetos, d.projetos.map(p =>
+      el("div", { class: "item" + (p.destaque ? " featured" : "") },
+        el("h3", { text: p.titulo }),
+        p.tipo ? el("div", { class: "meta", text: p.tipo }) : "",
+        el("ul", {}, p.pontos.map(t => el("li", { text: t }))))));
+
+    const habilidades = card(r.habilidades, d.habilidades.map(g =>
+      el("div", { class: "skill-group" },
+        el("h3", { text: g.grupo }),
+        el("div", { class: "chips" }, g.itens.map(i => el("span", { class: "chip", text: i }))))));
+
+    const idiomas = card(r.idiomas, d.idiomas.map(i =>
+      el("p", { class: "lang" }, el("strong", { text: i.nome }), i.nivel)));
+
+    document.getElementById("app").replaceChildren(
+      hero,
+      el("div", { class: "layout" },
+        el("main", {}, objetivo, resumo, formacao, projetos),
+        el("aside", {}, habilidades, idiomas)));
+  }
+
+  aplicarTema(temaInicial());
+  montar();
+</script>
+</body>
+</html>
